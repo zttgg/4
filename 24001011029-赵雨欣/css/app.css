@@ -1,0 +1,609 @@
+/* ============================================================
+   组件样式 app.css —— 状态栏 / 顶部栏 / 底部导航 / 按钮 /
+   卡片 / 头像 / 标签 / 列表 / 表单 / 开关 / 评论
+   作者：24001011029 赵雨欣
+============================================================ */
+
+/* ---------- 1. 状态栏（时间 + 信号 + 电量） ---------- */
+.status-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--statusbar-h);
+  padding: 16px 22px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #000;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-right svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* 电量：圆角胶囊内显示数字（与 iOS 风格一致） */
+.battery {
+  display: flex;
+  align-items: center;
+  min-width: 25px;
+  height: 14px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- 2. App 顶部栏 ---------- */
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--nav-h);
+  padding: 0 12px;
+  color: #fff;
+}
+
+/* 浮在头图之上的顶部栏（相对定位 + 层级提升，头图用负边距上移） */
+.app-nav--float {
+  position: relative;
+  z-index: 5;
+  background: none;
+}
+
+.nav-back,
+.nav-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.nav-back svg,
+.nav-more svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.nav-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dy-text-dim);
+}
+
+/* 视频页顶栏：首页 / 朋友 / [+] / 消息(99+) / 我（抖音样式） */
+.top-tabs {
+  display: flex;
+  align-items: center;
+  height: var(--nav-h);
+  padding: 0 20px;
+  color: #fff;
+}
+
+.top-tab {
+  position: relative;
+  flex: 1;
+  font-size: 16px;
+  line-height: var(--nav-h);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.top-tab.is-active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.top-tab.is-active svg {
+  width: 13px;
+  height: 13px;
+}
+
+.top-tab-plus {
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.top-tab-plus svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.top-badge {
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 15px;
+  color: #fff;
+  background-color: var(--dy-red);
+}
+
+/* ---------- 3. 底部导航栏（App tabbar） ---------- */
+.tabbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--tabbar-h);
+  padding-bottom: 6px;
+  background-color: #000;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.tabbar-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, .5);
+}
+
+/* 一比一还原：SVG 填充图标（抖音风格） */
+.tabbar-item > svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.tabbar-item.is-active {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 「首页」旁的频道切换小图标 */
+.tab-sort {
+  display: inline-flex;
+  margin-left: 2px;
+  vertical-align: -1px;
+}
+
+.tab-sort svg,
+.tab-sort img {
+  width: 13px;
+  height: 13px;
+}
+
+.tab-sort svg path {
+  fill: currentColor;
+}
+
+/* 「消息」右上角的未读徽标 */
+.tabbar-badge {
+  position: absolute;
+  top: -2px;
+  right: calc(50% - 26px);
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 14px;
+  color: #fff;
+  background-color: var(--dy-red);
+}
+
+/* 中间的「+」发布按钮：描边圆角方框 + 加号（抖音视频页顶栏样式） */
+.tabbar-plus {
+  flex: 0 0 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabbar-plus a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 38px;
+  color: #fff;
+}
+
+.tabbar-plus svg {
+  width: 36px;
+  height: 36px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.tabbar-plus svg path {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ---------- 4. 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: filter .2s, background-color .2s;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: var(--dy-red);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-gray {
+  color: var(--dy-text-sub);
+  background-color: rgba(255, 255, 255, .10);
+}
+
+.btn-gray:hover {
+  background-color: rgba(255, 255, 255, .16);
+}
+
+.btn-outline {
+  color: var(--dy-text-sub);
+  border: 1px solid var(--dy-border);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  color: var(--dy-red);
+  border-color: var(--dy-red);
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.btn-sm {
+  height: 30px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- 5. 头像 ---------- */
+.avatar {
+  display: block;      /* inline 尺寸不生效，必须块级 */
+  flex: 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--dy-panel-2);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar--xs { width: 28px; height: 28px; }
+.avatar--sm { width: 36px; height: 36px; }
+.avatar--md { width: 48px; height: 48px; }
+.avatar--lg { width: 72px; height: 72px; }
+
+/* 头像 + 关注按钮的圆环边框 */
+.avatar-ring {
+  border: 2px solid var(--dy-red);
+}
+
+/* ---------- 6. 标签 / 话题 chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--dy-text-sub);
+  background-color: rgba(255, 255, 255, .08);
+  white-space: nowrap;
+}
+
+.chip.is-active {
+  color: #fff;
+  background-color: var(--dy-red);
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 12px;
+}
+
+/* ---------- 7. 卡片 ---------- */
+.card {
+  margin: 0 12px 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background-color: var(--dy-panel);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card-more {
+  font-size: 12px;
+  color: var(--dy-text-dim);
+}
+
+/* ---------- 8. 列表行（头像 + 文字 + 右侧操作） ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.list-item + .list-item {
+  border-top: 1px solid var(--dy-border);
+}
+
+.list-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-name {
+  font-size: 14px;
+}
+
+.list-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--dy-text-dim);
+}
+
+.list-extra {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--dy-text-dim);
+}
+
+.badge-num {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  text-align: center;
+  color: #fff;
+  background-color: var(--dy-red);
+}
+
+/* ---------- 9. 表单控件 ---------- */
+.field {
+  padding: 12px;
+}
+
+.field + .field {
+  border-top: 1px solid var(--dy-border);
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--dy-text-sub);
+}
+
+/* 无 id 的表单包裹式 label（label 包住控件，省去 for/id 关联） */
+.field-block {
+  display: block;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--dy-border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--dy-text);
+  background-color: rgba(255, 255, 255, .06);
+  outline: none;
+  transition: border-color .2s;
+}
+
+.textarea {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--dy-red);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--dy-text-dim);
+}
+
+.select {
+  cursor: pointer;
+}
+
+.select option {
+  color: #161823;
+  background-color: #fff;
+}
+
+.field-tip {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--dy-text-dim);
+}
+
+/* 单选组 */
+.radio-group,
+.check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.radio,
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dy-text-sub);
+  cursor: pointer;
+}
+
+.radio input,
+.checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--dy-red);
+  cursor: pointer;
+}
+
+/* 纯 CSS 开关 */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, .18);
+  transition: background-color .25s;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: transform .25s;
+}
+
+.switch input:checked + .switch-track {
+  background-color: var(--dy-red);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(18px);
+}
+
+/* ---------- 10. 区块标题 ---------- */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 8px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.section-more {
+  font-size: 12px;
+  color: var(--dy-text-dim);
+}
+
+/* ---------- 11. 空状态 / 分割线 ---------- */
+.divider {
+  height: 8px;
+  background-color: rgba(255, 255, 255, .05);
+}
+
+.empty {
+  padding: 40px 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--dy-text-dim);
+}
