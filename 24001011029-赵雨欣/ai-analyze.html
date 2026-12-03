@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评论分析 - 抖音 AI 应用 | 24001011029 赵雨欣</title>
+<meta name="author" content="24001011029 赵雨欣">
+<meta name="description" content="抖音评论情感分析 · Harness Engineering 结构化 JSON 输出 · 24001011029 赵雨欣">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body class="page-ai zyx-app">
+
+<div class="phone">
+
+  <div class="status-bar">
+    <span style="display:flex;align-items:center;gap:6px">16:16 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.5 14.5z"/></svg></span>
+    <span class="status-right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17v3M7 14v6M12 10v10M17 6v14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a7.5 7.5 0 0 1 9 0M11 16a3 3 0 0 1 2 0"/></svg><span class="battery">34</span>
+    </span>
+  </div>
+
+  <div class="app-body">
+
+    <div class="app-nav">
+      <a class="nav-back" href="index.html" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span class="nav-title">评论分析<span class="nav-sub">结构化 JSON · Harness Engineering</span></span>
+      <a class="nav-more" href="ai-chat.html" aria-label="AI 创作助手">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+      </a>
+    </div>
+
+    <div class="ai-banner" id="mock-banner" hidden></div>
+
+    <div class="ai-scroll">
+
+      <!-- 输入区 -->
+      <section class="ai-panel">
+        <div class="ai-panel-title">
+          <span>粘贴抖音评论</span>
+          <small>每行一条，最多 20 条</small>
+        </div>
+        <textarea class="ai-textarea" id="comments" aria-label="评论内容">物流太慢了，等了六天才到，不过衣服质量是真的好，版型也显瘦。
+笑死，这就是你们说的次日达？包装都压烂了，客服还一直已读不回。
+姐妹们这个粉底真的可以，上脸通透不假白，已经回购第二瓶了。</textarea>
+        <div class="ai-actions">
+          <button class="ai-btn" id="btn-analyze" type="button">开始分析</button>
+          <button class="ai-btn ai-btn--ghost" id="btn-sample" type="button">示例</button>
+          <button class="ai-btn ai-btn--ghost" id="btn-clear" type="button">清空</button>
+          <span class="ai-progress" id="progress"></span>
+        </div>
+      </section>
+
+      <!-- 结果区 -->
+      <div id="results"></div>
+
+      <!-- 历史记录 -->
+      <section class="ai-panel">
+        <div class="ai-panel-title">
+          <span>最近分析记录</span>
+          <small id="history-tip">来自 comment_analyses 表</small>
+        </div>
+        <div id="history"><p class="empty">暂无记录</p></div>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <a class="tabbar-item" href="index.html"><span>首页</span></a>
+    <a class="tabbar-item" href="discover.html"><span>发现</span></a>
+    <span class="tabbar-plus"><a href="publish.html" aria-label="发布"><img src="images/tab-plus.svg" alt="发布" style="width:36px;height:36px"></a></span>
+    <a class="tabbar-item" href="message.html"><span>消息</span></a>
+    <a class="tabbar-item" href="profile.html"><span>我</span></a>
+  </nav>
+
+</div>
+
+<footer class="site-footer">
+  <p>24001011029 赵雨欣 · 计算机24010班 · LLM 应用设计实验</p>
+</footer>
+
+<script src="js/markdown.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ai-analyze.js"></script>
+</body>
+</html>
