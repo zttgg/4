@@ -14,16 +14,21 @@
 | AI 创作助手 | 多轮对话、上下文按字符预算裁剪、早期消息压缩为摘要、流式打字、停止生成、快捷提示词 |
 | 会话管理 | 会话列表、新建、重命名、删除、历史消息回放 |
 | 评论分析 | 批量粘贴评论逐条分析、情感/置信度/维度/实体/摘要展示、人工复核标记、原始 JSON 查看、历史记录 |
+| 在线客服 | 中华美食街人设、平台切换、营业时间/招牌菜/配送范围问答、拒答演示 |
+| 多平台切换 | 火山引擎方舟 / 硅基流动 / 七牛云，前端下拉框切换 |
 | 工程能力 | 统一响应格式、跨域、超时控制、请求日志、错误码映射、本地模拟模式 |
-| 数据持久化 | MySQL 8.0：`sessions`、`messages`、`comment_analyses` 三张表 |
+| 数据持久化 | 三选一：Supabase（推荐）→ MySQL 8.0 → 内存降级 |
 
 ## 环境要求
 
 - Node.js 24 及以上
 - npm 11 及以上（也可用 cnpm / pnpm）
-- MySQL 8.0（可选，未连接时自动降级为内存存储）
+- **数据存储（三选一）**：
+  - **Supabase**（推荐）：云端数据库，填入 `SUPABASE_URL` 和 `SUPABASE_ANON_KEY` 即可
+  - MySQL 8.0：本地数据库，需 root 密码
+  - 内存降级：无数据库时自动启用（数据不持久化）
 - Chrome 或 Edge 浏览器
-- 大模型服务：硅基流动 SiliconFlow（默认 `deepseek-ai/DeepSeek-V4-Flash`）
+- 大模型服务：硅基流动 SiliconFlow / 火山引擎方舟 / 七牛云
 
 ## 启动步骤
 
@@ -35,10 +40,16 @@ npm install
 # 2. 配置环境变量（首次使用先复制模板）
 copy .env.example .env
 
-# 3. 建库与测试数据（可选，服务启动也会自动建表）
-mysql -u root -p < sql/init.sql
+# 3. 配置数据存储（三选一）
+#    方案A：Supabase（推荐）—— 填入 SUPABASE_URL 和 SUPABASE_ANON_KEY
+#    方案B：MySQL —— 填入 DB_PASSWORD
+#    方案C：内存 —— 什么都不填，自动降级
 
-# 4. 启动服务
+# 4. 建表（可选，服务启动也会自动建表）
+#    Supabase：在 SQL Editor 执行 backend/sql/init.sql
+#    MySQL：mysql -u root -p < sql/init.sql
+
+# 5. 启动服务
 npm start
 ```
 
@@ -46,6 +57,8 @@ npm start
 
 - AI 创作助手：<http://localhost:8325/ai-chat.html>
 - 评论分析：<http://localhost:8325/ai-analyze.html>
+- 中华美食街客服：<http://localhost:8325/ai-service.html>
+- Supabase 数据演示：<http://localhost:8325/supabase-demo.html>
 - 首页：<http://localhost:8325/index.html>
 
 ## 配置项（backend/.env）
@@ -53,13 +66,22 @@ npm start
 | 变量 | 说明 |
 |---|---|
 | `PORT` | 服务端口，固定 8325 |
-| `LLM_API_KEY` | 大模型平台密钥，只保存在服务端 |
-| `LLM_BASE_URL` | 接口地址，默认 `https://api.siliconflow.cn/v1` |
-| `LLM_MODEL` | 模型名，默认 `deepseek-ai/DeepSeek-V4-Flash` |
+| `LLM_API_KEY` | 默认大模型平台密钥（火山引擎方舟） |
+| `LLM_BASE_URL` | 默认接口地址 |
+| `LLM_MODEL` | 默认模型名 |
 | `LLM_TEMPERATURE` | 采样温度，默认 0.7 |
 | `LLM_MOCK` | `1` = 本地模拟（无 Key 时联调），填好 Key 后改为 `0` |
 | `MAX_CONTEXT_CHARS` | 上下文预算（字符），超出后压缩早期消息 |
-| `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | MySQL 连接信息 |
+| **多平台切换** | |
+| `PLATFORM_ark_KEY` | 火山引擎方舟 Key |
+| `PLATFORM_ark_BASE_URL` | 火山引擎方舟地址 |
+| `PLATFORM_ark_MODEL` | 火山引擎方舟模型 |
+| `PLATFORM_siliconflow_KEY` | 硅基流动 Key（填入后即可切换） |
+| `PLATFORM_qiniu_KEY` | 七牛云 Key（填入后即可切换） |
+| **数据存储（三选一）** | |
+| `SUPABASE_URL` | Supabase 项目 URL（如 https://xxx.supabase.co） |
+| `SUPABASE_ANON_KEY` | Supabase anon public key（可公开，用于 REST API） |
+| `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | MySQL 连接信息（备选方案） |
 
 > 首次运行默认 `LLM_MOCK=1`，页面顶部会显示「本地模拟模式」提示，避免误把模拟数据当成真实模型结果。填入 `LLM_API_KEY` 后必须把 `LLM_MOCK` 改为 `0`。
 

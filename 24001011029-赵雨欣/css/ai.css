@@ -3,6 +3,41 @@
    作者：24001011029 赵雨欣
 ============================================================ */
 
+/* 平台切换栏 */
+.ai-platform-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dy-border);
+  font-size: 12px;
+  color: var(--dy-text-dim);
+}
+
+.ai-platform-bar label {
+  flex: 0 0 auto;
+}
+
+.ai-platform-select {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--dy-border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--dy-text);
+  background-color: rgba(255, 255, 255, .06);
+  outline: none;
+}
+
+.ai-platform-select:focus {
+  border-color: var(--dy-red);
+}
+
+.ai-platform-select option {
+  color: #161823;
+  background-color: #fff;
+}
+
 /* ---------- 1. 页面骨架：聊天区可滚动，输入区固定 ---------- */
 .page-ai .app-body {
   display: flex;

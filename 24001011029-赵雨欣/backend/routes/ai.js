@@ -7,7 +7,7 @@ const express = require('express');
 const db = require('../db');
 const llm = require('../llm');
 const { analyzeComment } = require('../harness');
-const { ASSISTANT_SYSTEM, SUMMARY_SYSTEM } = require('../prompts');
+const { ASSISTANT_SYSTEM, SUMMARY_SYSTEM, SERVICE_SYSTEM } = require('../prompts');
 
 const router = express.Router();
 const MAX_INPUT = 4000;
@@ -77,9 +77,9 @@ function validateContent(content) {
   return null;
 }
 
-/** 非流式对话：POST /api/ai/chat  { sessionId?, content } */
+/** 非流式对话：POST /api/ai/chat  { sessionId?, content, platform? } */
 router.post('/chat', async (req, res) => {
-  const { sessionId, content } = req.body || {};
+  const { sessionId, content, platform } = req.body || {};
   const err = validateContent(content);
   if (err) return res.json(fail(4001, err));
 
@@ -96,20 +96,23 @@ router.post('/chat', async (req, res) => {
     await db.addMessage(sid, 'user', content.trim(), estimateTokens(content));
     const { messages } = await buildContext(sid);
 
-    const result = await llm.chat(messages, { temperature: Number(process.env.LLM_TEMPERATURE || 0.7) });
+    const result = await llm.chat(messages, {
+      temperature: Number(process.env.LLM_TEMPERATURE || 0.7),
+      platform: platform || 'ark'
+    });
     const reply = result.content;
     await db.addMessage(sid, 'assistant', reply, estimateTokens(reply));
 
-    res.json(ok({ sessionId: sid, reply, mock: llm.isMock(), model: llm.model }));
+    res.json(ok({ sessionId: sid, reply, mock: llm.isMock(), model: llm.getModel(platform || 'ark') }));
   } catch (e) {
     console.error('[api/ai/chat] 失败：', e.message);
     res.json(fail(e.code || 5001, '大模型调用失败：' + e.message));
   }
 });
 
-/** 流式对话：POST /api/ai/chat/stream  { sessionId?, content } */
+/** 流式对话：POST /api/ai/chat/stream  { sessionId?, content, platform? } */
 router.post('/chat/stream', async (req, res) => {
-  const { sessionId, content } = req.body || {};
+  const { sessionId, content, platform } = req.body || {};
   const err = validateContent(content);
   if (err) return res.status(200).json(fail(4001, err));
 
@@ -147,7 +150,7 @@ router.post('/chat/stream', async (req, res) => {
     await db.addMessage(sid, 'user', content.trim(), estimateTokens(content));
     const { messages } = await buildContext(sid);
     console.log('[api/ai/chat/stream] 发送给模型的 messages：', JSON.stringify(messages).slice(0, 1200));
-    send('meta', { sessionId: sid, mock: llm.isMock(), model: llm.model });
+    send('meta', { sessionId: sid, mock: llm.isMock(), model: llm.getModel(platform || 'ark') });
 
     await llm.chatStream(
       messages,
@@ -155,7 +158,11 @@ router.post('/chat/stream', async (req, res) => {
         full += delta;
         if (!closed) send('delta', { text: delta });
       },
-      { signal: ctrl.signal, temperature: Number(process.env.LLM_TEMPERATURE || 0.7) }
+      {
+        signal: ctrl.signal,
+        temperature: Number(process.env.LLM_TEMPERATURE || 0.7),
+        platform: platform || 'ark'
+      }
     );
 
     if (full.trim()) await db.addMessage(sid, 'assistant', full, estimateTokens(full));
@@ -176,16 +183,16 @@ router.post('/chat/stream', async (req, res) => {
   }
 });
 
-/** 评论情感分析（Harness Engineering）：POST /api/ai/analyze  { text } */
+/** 评论情感分析（Harness Engineering）：POST /api/ai/analyze  { text, platform? } */
 router.post('/analyze', async (req, res) => {
-  const { text } = req.body || {};
+  const { text, platform } = req.body || {};
   if (typeof text !== 'string' || !text.trim()) {
     return res.json(fail(4001, 'text 不能为空'));
   }
   if (text.length > 1000) return res.json(fail(4001, 'text 超长（上限 1000 字）'));
 
   try {
-    const out = await analyzeComment(text.trim());
+    const out = await analyzeComment(text.trim(), { platform: platform || 'ark' });
     const saved = await db.addAnalysis({
       raw_text: text.trim(),
       sentiment: out.result.sentiment,
@@ -194,7 +201,7 @@ router.post('/analyze', async (req, res) => {
       entities: out.result.entities,
       summary: out.result.summary,
       need_review: out.result.need_review,
-      model: llm.model,
+      model: llm.getModel(platform || 'ark'),
       latency_ms: out.latency
     });
     res.json(
@@ -206,7 +213,7 @@ router.post('/analyze', async (req, res) => {
         latency_ms: out.latency,
         source: out.source,
         mock: out.mock,
-        model: llm.model,
+        model: llm.getModel(platform || 'ark'),
         raw_output: out.raw
       })
     );
@@ -223,6 +230,49 @@ router.get('/analyses', async (req, res) => {
     res.json(ok(await db.listAnalyses(limit)));
   } catch (e) {
     res.json(fail(5000, '读取分析记录失败：' + e.message));
+  }
+});
+
+/** 可用平台列表：GET /api/ai/platforms */
+router.get('/platforms', (req, res) => {
+  res.json(ok(llm.getAvailablePlatforms()));
+});
+
+/** 中华美食街在线客服：POST /api/ai/service  { sessionId?, content, platform? } */
+router.post('/service', async (req, res) => {
+  const { sessionId, content, platform } = req.body || {};
+  const err = validateContent(content);
+  if (err) return res.json(fail(4001, err));
+
+  try {
+    let sid = Number(sessionId) || 0;
+    if (sid) {
+      const exists = await db.getSession(sid);
+      if (!exists) return res.json(fail(4004, '会话不存在'));
+    } else {
+      const session = await db.createSession(content.trim().slice(0, 16));
+      sid = session.id;
+    }
+
+    await db.addMessage(sid, 'user', content.trim(), estimateTokens(content));
+
+    // 客服人设：覆盖默认 system prompt
+    const session = await db.getSession(sid);
+    const rows = await db.getMessages(sid);
+    const messages = [{ role: 'system', content: SERVICE_SYSTEM }];
+    rows.forEach((m) => messages.push({ role: m.role, content: m.content }));
+
+    const result = await llm.chat(messages, {
+      temperature: 0.7,
+      platform: platform || 'ark'
+    });
+    const reply = result.content;
+    await db.addMessage(sid, 'assistant', reply, estimateTokens(reply));
+
+    res.json(ok({ sessionId: sid, reply, mock: llm.isMock(), model: llm.getModel(platform || 'ark') }));
+  } catch (e) {
+    console.error('[api/ai/service] 失败：', e.message);
+    res.json(fail(e.code || 5001, '客服服务调用失败：' + e.message));
   }
 });
 

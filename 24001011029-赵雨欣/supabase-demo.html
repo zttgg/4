@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supabase 数据演示 - 抖音 AI 应用 | 24001011029 赵雨欣</title>
+<meta name="author" content="24001011029 赵雨欣">
+<meta name="description" content="Supabase REST API 前端取数演示 · 24001011029 赵雨欣">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body class="page-ai zyx-app">
+
+<div class="phone">
+
+  <div class="status-bar">
+    <span style="display:flex;align-items:center;gap:6px">16:16 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.5 14.5z"/></svg></span>
+    <span class="status-right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17v3M7 14v6M12 10v10M17 6v14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a7.5 7.5 0 0 1 9 0M11 16a3 3 0 0 1 2 0"/></svg><span class="battery">34</span>
+    </span>
+  </div>
+
+  <div class="app-body">
+
+    <div class="app-nav">
+      <a class="nav-back" href="index.html" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span class="nav-title">Supabase 数据<span class="nav-sub">REST API 前端取数</span></span>
+      <a class="nav-more" href="ai-chat.html" aria-label="AI 创作助手">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+      </a>
+    </div>
+
+    <div class="ai-banner" id="status-banner">正在连接 Supabase...</div>
+
+    <div class="ai-scroll">
+
+      <!-- 配置区 -->
+      <section class="ai-panel">
+        <div class="ai-panel-title">
+          <span>Supabase 配置</span>
+          <small>anon key 可公开</small>
+        </div>
+        <div style="margin-bottom:10px">
+          <input class="ai-textarea" id="supabase-url" placeholder="Project URL（如 https://xxx.supabase.co）" style="height:38px;font-size:12px">
+        </div>
+        <div style="margin-bottom:10px">
+          <input class="ai-textarea" id="supabase-key" placeholder="anon public key" style="height:38px;font-size:12px">
+        </div>
+        <div class="ai-actions">
+          <button class="ai-btn" id="btn-connect" type="button">连接</button>
+          <button class="ai-btn ai-btn--ghost" id="btn-load" type="button">加载数据</button>
+        </div>
+      </section>
+
+      <!-- 数据展示区 -->
+      <section class="ai-panel">
+        <div class="ai-panel-title">
+          <span>会话列表</span>
+          <small id="session-count">0 条</small>
+        </div>
+        <div id="sessions"><p class="empty">点击「加载数据」获取会话</p></div>
+      </section>
+
+      <section class="ai-panel">
+        <div class="ai-panel-title">
+          <span>评论分析记录</span>
+          <small id="analysis-count">0 条</small>
+        </div>
+        <div id="analyses"><p class="empty">点击「加载数据」获取分析记录</p></div>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <a class="tabbar-item" href="index.html"><span>首页</span></a>
+    <a class="tabbar-item" href="discover.html"><span>发现</span></a>
+    <span class="tabbar-plus"><a href="publish.html" aria-label="发布"><img src="images/tab-plus.svg" alt="发布" style="width:36px;height:36px"></a></span>
+    <a class="tabbar-item" href="message.html"><span>消息</span></a>
+    <a class="tabbar-item" href="profile.html"><span>我</span></a>
+  </nav>
+
+</div>
+
+<footer class="site-footer">
+  <p>24001011029 赵雨欣 · 计算机24010班 · LLM 应用设计实验</p>
+</footer>
+
+<script>
+/**
+ * Supabase REST API 演示
+ * 前端直接调用 PostgREST 自动生成的接口取数
+ */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const banner = $('status-banner');
+  let config = { url: '', key: '' };
+
+  // 从 localStorage 恢复配置
+  const saved = localStorage.getItem('supabase_config');
+  if (saved) {
+    config = JSON.parse(saved);
+    $('supabase-url').value = config.url;
+    $('supabase-key').value = config.key;
+  }
+
+  $('btn-connect').addEventListener('click', async () => {
+    const url = $('supabase-url').value.trim();
+    const key = $('supabase-key').value.trim();
+    if (!url || !key) {
+      banner.textContent = '请填写 Project URL 和 anon key';
+      return;
+    }
+    config = { url: url.replace(/\/+$/, ''), key };
+    localStorage.setItem('supabase_config', JSON.stringify(config));
+    banner.textContent = '配置已保存，点击「加载数据」测试';
+  });
+
+  $('btn-load').addEventListener('click', loadData);
+
+  async function loadData() {
+    if (!config.url || !config.key) {
+      banner.textContent = '请先填写并保存 Supabase 配置';
+      return;
+    }
+    banner.textContent = '正在加载...';
+    try {
+      const [sessions, analyses] = await Promise.all([
+        supabaseSelect('sessions', 'order=updated_at.desc&limit=5'),
+        supabaseSelect('comment_analyses', 'order=id.desc&limit=5')
+      ]);
+      renderSessions(sessions);
+      renderAnalyses(analyses);
+      banner.textContent = `加载成功：${sessions.length} 个会话，${analyses.length} 条分析`;
+      banner.style.color = '#34D399';
+    } catch (e) {
+      banner.textContent = '加载失败：' + e.message;
+      banner.style.color = '#FF7A96';
+    }
+  }
+
+  /** 调用 Supabase REST API */
+  async function supabaseSelect(table, query) {
+    const url = `${config.url}/rest/v1/${table}?${query}`;
+    console.log('[Supabase 请求]', url);
+    const resp = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: config.key,
+        Authorization: `Bearer ${config.key}`
+      }
+    });
+    if (!resp.ok) {
+      const text = await resp.text();
+      throw new Error(`Supabase ${resp.status}: ${text.slice(0, 100)}`);
+    }
+    const data = await resp.json();
+    console.log('[Supabase 响应]', data);
+    return data;
+  }
+
+  function renderSessions(list) {
+    $('session-count').textContent = list.length + ' 条';
+    const box = $('sessions');
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">暂无会话</p>';
+      return;
+    }
+    list.forEach((s) => {
+      const div = document.createElement('div');
+      div.className = 'ai-history-item';
+      div.innerHTML = `
+        <p style="font-weight:500">${escapeHtml(s.title)}</p>
+        <span style="font-size:11px;color:var(--dy-text-dim)">${String(s.updated_at || '').slice(5, 16)}</span>
+      `;
+      box.appendChild(div);
+    });
+  }
+
+  function renderAnalyses(list) {
+    $('analysis-count').textContent = list.length + ' 条';
+    const box = $('analyses');
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">暂无分析记录</p>';
+      return;
+    }
+    const labels = { positive: '正面', neutral: '中性', negative: '负面' };
+    const colors = { positive: '#34D399', neutral: '#FFD166', negative: '#FF7A96' };
+    list.forEach((a) => {
+      const div = document.createElement('div');
+      div.className = 'ai-history-item';
+      div.innerHTML = `
+        <span style="color:${colors[a.sentiment] || '#999'};font-size:11px">${labels[a.sentiment] || a.sentiment}</span>
+        <p style="flex:1">${escapeHtml(a.raw_text)}</p>
+        <span style="font-size:11px">${(a.confidence * 100).toFixed(0)}%</span>
+      `;
+      box.appendChild(div);
+    });
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+})();
+</script>
+</body>
+</html>

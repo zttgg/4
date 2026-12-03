@@ -193,18 +193,59 @@
 
 ---
 
-## 7. 错误响应示例
+## 8. 平台切换
+
+### 8.1 可用平台列表
+
+`GET /api/ai/platforms`
+
+响应 `data` 为数组：
 
 ```json
-{ "code": 4001, "msg": "content 不能为空", "data": null }
-{ "code": 4004, "msg": "会话不存在", "data": null }
-{ "code": 5002, "msg": "未配置 LLM_API_KEY，请在 backend/.env 中填写密钥（或设置 LLM_MOCK=1 联调）", "data": null }
+[
+  { "id": "ark", "name": "火山引擎方舟（豆包）", "model": "doubao-seed-2-1-turbo-260628" }
+]
+```
+
+只返回配置了 API Key 的平台。
+
+### 8.2 多平台请求
+
+聊天、流式聊天、评论分析、客服接口均支持 `platform` 参数：
+
+```json
+{ "content": "你好", "platform": "siliconflow" }
 ```
 
 ---
 
-## 8. 变更记录
+## 9. 中华美食街在线客服
+
+`POST /api/ai/service`
+
+请求体：
+
+```json
+{ "sessionId": 0, "content": "你们几点开门？", "platform": "ark" }
+```
+
+响应 `data` 与 `/api/ai/chat` 一致。使用 `SERVICE_SYSTEM` 人设，只回答营业时间、招牌菜、配送范围，其他问题礼貌拒答。
+
+---
+
+## 10. 错误响应示例
+
+```json
+{ "code": 4001, "msg": "content 不能为空", "data": null }
+{ "code": 4004, "msg": "会话不存在", "data": null }
+{ "code": 5002, "msg": "平台 siliconflow 未配置 API Key，请在 backend/.env 中填写 PLATFORM_siliconflow_KEY", "data": null }
+```
+
+---
+
+## 11. 变更记录
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-03 | 新增在线客服接口、平台列表接口、多平台切换支持 |
 | 2026-12-03 | 新建接口文档：健康检查、对话（含 SSE）、评论分析、分析历史、会话管理 |

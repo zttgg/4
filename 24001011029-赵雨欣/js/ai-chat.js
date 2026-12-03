@@ -12,6 +12,7 @@
   const drawerMask = $('drawer-mask');
   const sessionList = $('session-list');
   const banner = $('mock-banner');
+  const platformSelect = $('platform');
 
   const state = {
     sessionId: null,
@@ -19,13 +20,15 @@
     controller: null,
     raw: '',
     renderTimer: null,
-    sessions: []
+    sessions: [],
+    platform: 'ark'
   };
 
   /* ---------------- 初始化 ---------------- */
   async function init() {
     bindEvents();
     await loadHealth();
+    await loadPlatforms();
     await refreshSessions();
     if (state.sessions.length) {
       await openSession(state.sessions[0].id, false);
@@ -43,6 +46,26 @@
       banner.hidden = false;
       banner.textContent = '后端服务未连接：请先在 backend 目录执行 npm start。';
       console.error('健康检查失败：', e);
+    }
+  }
+
+  async function loadPlatforms() {
+    try {
+      const platforms = await API.get('/api/ai/platforms');
+      platformSelect.innerHTML = '';
+      platforms.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.name} (${p.model})`;
+        if (p.id === 'ark') opt.selected = true;
+        platformSelect.appendChild(opt);
+      });
+      if (platforms.length === 0) {
+        platformSelect.innerHTML = '<option value="">未配置任何平台</option>';
+      }
+    } catch (e) {
+      console.error('加载平台列表失败：', e);
+      platformSelect.innerHTML = '<option value="ark">火山引擎方舟</option>';
     }
   }
 
@@ -253,7 +276,7 @@
     try {
       await API.stream(
         '/api/ai/chat/stream',
-        { sessionId: state.sessionId, content: text },
+        { sessionId: state.sessionId, content: text, platform: state.platform },
         {
           onMeta: (meta) => {
             state.sessionId = meta.sessionId;
@@ -319,6 +342,11 @@
     $('btn-close').addEventListener('click', () => toggleDrawer(false));
     drawerMask.addEventListener('click', () => toggleDrawer(false));
     $('btn-new').addEventListener('click', newSession);
+
+    platformSelect.addEventListener('change', (e) => {
+      state.platform = e.target.value;
+      console.log('[平台切换]', state.platform);
+    });
   }
 
   function toggleDrawer(open) {

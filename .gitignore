@@ -1,0 +1,17 @@
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
+
+# 临时/构建产物
+.trae-html-share-packages/
+__ghpages_tmp/
+_ghpages_setup.ps1
+
+# 含项目标识的本地配置（Supabase project_ref 等）
+.trae/mcp.json
+
+# 课程原始文档（非项目源码）
+*.docx
+*.doc

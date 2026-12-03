@@ -86,9 +86,10 @@ function validate(obj) {
 /**
  * 分析一条评论
  * @param {string} text 原始评论
+ * @param {object} options { platform }
  * @returns {Promise<{result:object, attempts:number, raw:string, latency:number, mock:boolean, source:string}>}
  */
-async function analyzeComment(text) {
+async function analyzeComment(text, options = {}) {
   const started = Date.now();
   const messages = [
     { role: 'system', content: ANALYZE_SYSTEM },
@@ -104,7 +105,11 @@ async function analyzeComment(text) {
         await new Promise((r) => setTimeout(r, 260));
         raw = JSON.stringify(llm.mockAnalysis(text));
       } else {
-        const res = await llm.chat(messages, { temperature: 0.2, json: true });
+        const res = await llm.chat(messages, {
+          temperature: 0.2,
+          json: true,
+          platform: options.platform
+        });
         raw = res.content;
       }
       lastRaw = raw;

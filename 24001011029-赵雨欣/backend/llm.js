@@ -1,22 +1,59 @@
 /**
  * llm.js —— 大模型调用封装（OpenAI 兼容的 chat/completions 协议）
+ * 支持多平台热切换：火山引擎方舟 / 硅基流动 / 七牛云
  * API Key 只在服务端读取，任何返回给前端的数据都不包含密钥。
  * 作者：24001011029 赵雨欣
  */
 
-const BASE_URL = (process.env.LLM_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/+$/, '');
-const MODEL = process.env.LLM_MODEL || 'deepseek-ai/DeepSeek-V4-Flash';
 const TIMEOUT = Number(process.env.LLM_TIMEOUT_MS || 60000);
+
+/** 平台配置映射：platform -> { key, baseURL, model } */
+const PLATFORMS = {
+  ark: {
+    name: '火山引擎方舟（豆包）',
+    key: process.env.PLATFORM_ark_KEY || process.env.LLM_API_KEY,
+    baseURL: process.env.PLATFORM_ark_BASE_URL || process.env.LLM_BASE_URL,
+    model: process.env.PLATFORM_ark_MODEL || process.env.LLM_MODEL
+  },
+  siliconflow: {
+    name: '硅基流动 SiliconFlow',
+    key: process.env.PLATFORM_siliconflow_KEY,
+    baseURL: process.env.PLATFORM_siliconflow_BASE_URL || 'https://api.siliconflow.cn/v1',
+    model: process.env.PLATFORM_siliconflow_MODEL || 'deepseek-ai/DeepSeek-V4-Flash'
+  },
+  qiniu: {
+    name: '七牛云',
+    key: process.env.PLATFORM_qiniu_KEY,
+    baseURL: process.env.PLATFORM_qiniu_BASE_URL || 'https://api.qnaigc.com/v1',
+    model: process.env.PLATFORM_qiniu_MODEL || 'qiniu/conatus-free'
+  }
+};
+
+/** 获取可用平台列表（只返回配置了 Key 的平台） */
+function getAvailablePlatforms() {
+  return Object.entries(PLATFORMS)
+    .filter(([, cfg]) => cfg.key)
+    .map(([id, cfg]) => ({ id, name: cfg.name, model: cfg.model }));
+}
+
+/** 解析平台配置，默认回退到 ark */
+function resolvePlatform(platform) {
+  const p = PLATFORMS[platform] || PLATFORMS.ark;
+  if (!p.key) {
+    const err = new Error(`平台 ${platform} 未配置 API Key，请在 backend/.env 中填写 PLATFORM_${platform}_KEY`);
+    err.code = 5002;
+    throw err;
+  }
+  return p;
+}
 
 function isMock() {
   return process.env.LLM_MOCK === '1';
 }
 
-function assertConfig() {
-  if (!isMock() && !process.env.LLM_API_KEY) {
-    const err = new Error('未配置 LLM_API_KEY，请在 backend/.env 中填写密钥（或设置 LLM_MOCK=1 联调）');
-    err.code = 5002;
-    throw err;
+function assertConfig(platform) {
+  if (!isMock()) {
+    resolvePlatform(platform);
   }
 }
 
@@ -79,8 +116,9 @@ function mockAnalysis(text) {
 }
 
 /* ---------------- 真实请求 ---------------- */
-async function requestStream(messages, onDelta, signal, temperature) {
-  assertConfig();
+async function requestStream(messages, onDelta, signal, temperature, platform) {
+  assertConfig(platform);
+  const cfg = resolvePlatform(platform);
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
@@ -88,14 +126,14 @@ async function requestStream(messages, onDelta, signal, temperature) {
   if (signal) signal.addEventListener('abort', onAbort);
 
   try {
-    const resp = await fetch(`${BASE_URL}/chat/completions`, {
+    const resp = await fetch(`${cfg.baseURL.replace(/\/+$/, '')}/chat/completions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.LLM_API_KEY}`
+        Authorization: `Bearer ${cfg.key}`
       },
       body: JSON.stringify({
-        model: MODEL,
+        model: cfg.model,
         messages,
         stream: true,
         temperature: temperature == null ? Number(process.env.LLM_TEMPERATURE || 0.7) : temperature
@@ -143,24 +181,25 @@ async function requestStream(messages, onDelta, signal, temperature) {
   }
 }
 
-async function requestJSON(messages, temperature, jsonMode) {
-  assertConfig();
+async function requestJSON(messages, temperature, jsonMode, platform) {
+  assertConfig(platform);
+  const cfg = resolvePlatform(platform);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
   try {
     const body = {
-      model: MODEL,
+      model: cfg.model,
       messages,
       stream: false,
       temperature: temperature == null ? Number(process.env.LLM_TEMPERATURE || 0.7) : temperature
     };
     if (jsonMode) body.response_format = { type: 'json_object' };
 
-    const resp = await fetch(`${BASE_URL}/chat/completions`, {
+    const resp = await fetch(`${cfg.baseURL.replace(/\/+$/, '')}/chat/completions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.LLM_API_KEY}`
+        Authorization: `Bearer ${cfg.key}`
       },
       body: JSON.stringify(body),
       signal: ctrl.signal
@@ -185,7 +224,7 @@ async function chat(messages, options = {}) {
     await new Promise((r) => setTimeout(r, 300));
     return { content: mockReply(messages[messages.length - 1]?.content), usage: null, mock: true };
   }
-  return requestJSON(messages, options.temperature, options.json);
+  return requestJSON(messages, options.temperature, options.json, options.platform);
 }
 
 /** 流式对话：逐块回调增量文本 */
@@ -199,7 +238,7 @@ async function chatStream(messages, onDelta, options = {}) {
     }
     return { content: text, mock: true };
   }
-  const content = await requestStream(messages, onDelta, options.signal, options.temperature);
+  const content = await requestStream(messages, onDelta, options.signal, options.temperature, options.platform);
   return { content, mock: false };
 }
 
@@ -208,5 +247,6 @@ module.exports = {
   chat,
   chatStream,
   mockAnalysis,
-  model: MODEL
+  getAvailablePlatforms,
+  getModel: (platform) => resolvePlatform(platform).model
 };
