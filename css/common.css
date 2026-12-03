@@ -1,0 +1,182 @@
+/* ============================================================
+   公共样式 common.css —— 变量 / 重置 / 手机外壳 / 通用工具类
+   高级网页设计 I · 四级项目《网页元素设计》
+   选题：抖音 App 界面复刻
+   作者：24001011029 赵雨欣
+============================================================ */
+
+/* ---------- 1. 设计变量（品牌色沿用抖音配色） ---------- */
+:root {
+  /* 品牌色 */
+  --dy-red: #FE2C55;
+  --dy-red-dark: #D81E42;
+  --dy-cyan: #25F4EE;
+  --dy-yellow: #FFB020;
+  --dy-green: #2DB872;
+
+  /* 中性色（深色主题） */
+  --dy-black: #000;
+  --dy-bg: #161823;
+  --dy-panel: #1F212B;
+  --dy-panel-2: #2A2C38;
+  --dy-text: #FFFFFF;
+  --dy-text-sub: rgba(255, 255, 255, .72);
+  --dy-text-dim: rgba(255, 255, 255, .45);
+  --dy-border: rgba(255, 255, 255, .10);
+  --dy-mask: rgba(0, 0, 0, .55);
+
+  /* 尺寸 */
+  --phone-w: 375px;
+  --phone-h: 812px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --tabbar-h: 52px;
+  --statusbar-h: 44px;
+  --nav-h: 44px;
+}
+
+/* ---------- 2. 全局标识 ---------- */
+/* zyx = 作者「赵雨欣」姓名拼音缩写，挂在 <body> 上，作为全局类标识 */
+.zyx-app {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 3. 重置 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+               'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dy-text);
+  background-color: #0E0F16;
+  background-image:
+    radial-gradient(1200px 600px at 20% -10%, rgba(254, 44, 85, .16), transparent),
+    radial-gradient(900px 500px at 85% 10%, rgba(37, 244, 238, .12), transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 32px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- 3. 手机外壳（App 呈现容器） ---------- */
+.phone {
+  position: relative;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 38px;
+  background-color: var(--dy-black);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+}
+
+/* 刘海 */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 60;
+  width: 108px;
+  height: 22px;
+  border-radius: 12px;
+  background-color: #000;
+  transform: translateX(-50%);
+}
+
+/* 内容滚动区（状态栏与底部导航固定） */
+.app-body {
+  position: absolute;
+  top: var(--statusbar-h);
+  right: 0;
+  bottom: var(--tabbar-h);
+  left: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.app-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 4. 页脚（实验信息，位于手机外） ---------- */
+.site-footer {
+  max-width: 520px;
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--dy-text-dim);
+}
+
+.site-footer strong {
+  color: var(--dy-text-sub);
+}
+
+/* ---------- 5. 通用工具类 ---------- */
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }

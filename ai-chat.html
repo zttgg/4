@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 创作助手 - 抖音 AI 应用 | 24001011029 赵雨欣</title>
+<meta name="author" content="24001011029 赵雨欣">
+<meta name="description" content="AI 创作助手 · LLM 应用设计实验 · 多轮对话与会话持久化 · 24001011029 赵雨欣">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body class="page-ai zyx-app">
+
+<div class="phone">
+
+  <div class="status-bar">
+    <span style="display:flex;align-items:center;gap:6px">16:16 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.5 14.5z"/></svg></span>
+    <span class="status-right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17v3M7 14v6M12 10v10M17 6v14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a7.5 7.5 0 0 1 9 0M11 16a3 3 0 0 1 2 0"/></svg><span class="battery">34</span>
+    </span>
+  </div>
+
+  <div class="app-body">
+
+    <!-- 顶部栏：返回 / 标题 / 会话抽屉入口 -->
+    <div class="app-nav">
+      <a class="nav-back" href="index.html" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span class="nav-title">AI 创作助手<span class="nav-sub">多轮对话 · 提示词工程</span></span>
+      <button class="nav-more" id="btn-drawer" aria-label="会话列表">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+    </div>
+
+    <div class="ai-banner" id="mock-banner" hidden></div>
+
+    <!-- 平台切换 -->
+    <div class="ai-platform-bar">
+      <label for="platform">模型平台：</label>
+      <select id="platform" class="ai-platform-select"></select>
+    </div>
+
+    <!-- 消息区 -->
+    <div class="ai-msgs" id="msgs">
+      <div class="ai-welcome" id="welcome">
+        <span class="ai-welcome-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
+        </span>
+        <h2>我是你的抖音创作搭档</h2>
+        <p>写爆款标题、拆口播脚本、优化文案，都可以直接问。<br>对话会自动保存到会话表，支持多轮上下文与历史压缩。</p>
+      </div>
+    </div>
+
+    <!-- 快捷提示词 -->
+    <div class="ai-quick" id="quick">
+      <button type="button" data-prompt="帮我给一条「大连秋天海边日落」的短视频起 3 条爆款标题，并说明推荐理由。">爆款标题</button>
+      <button type="button" data-prompt="写一条 30 秒的探店短视频口播脚本，店是学校门口新开的麻辣烫。">口播脚本</button>
+      <button type="button" data-prompt="把这段文案改得更适合抖音：今天去了海边，风景很好看，推荐大家也来。">文案优化</button>
+      <button type="button" data-prompt="我的视频评论区有人说「包装压烂了，客服还不回复」，帮我归纳问题并给改进建议。">评论区洞察</button>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="ai-composer">
+      <textarea id="input" rows="1" placeholder="说说你的视频：赛道、目标观众、想要的风格…" aria-label="输入消息"></textarea>
+      <button class="ai-send" id="btn-send" type="button">发送</button>
+    </div>
+  </div>
+
+  <!-- 会话抽屉 -->
+  <div class="ai-drawer-mask" id="drawer-mask"></div>
+  <aside class="ai-drawer" id="drawer" aria-label="会话列表">
+    <div class="ai-drawer-head">
+      <b>会话</b>
+      <button type="button" id="btn-new">新建</button>
+      <button type="button" class="ai-drawer-close" id="btn-close">关闭</button>
+    </div>
+    <ul class="ai-session-list" id="session-list"></ul>
+  </aside>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <a class="tabbar-item" href="index.html"><span>首页</span></a>
+    <a class="tabbar-item" href="discover.html"><span>发现</span></a>
+    <span class="tabbar-plus"><a href="publish.html" aria-label="发布"><img src="images/tab-plus.svg" alt="发布" style="width:36px;height:36px"></a></span>
+    <a class="tabbar-item" href="message.html"><span>消息</span></a>
+    <a class="tabbar-item" href="profile.html"><span>我</span></a>
+  </nav>
+
+</div>
+
+<footer class="site-footer">
+  <p>24001011029 赵雨欣 · 计算机24010班 · LLM 应用设计实验</p>
+</footer>
+
+<script src="js/markdown.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ai-chat.js"></script>
+</body>
+</html>

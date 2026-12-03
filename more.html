@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更多 - 抖音 App 界面复刻 | 24001011029 赵雨欣</title>
+<meta name="author" content="24001011029 赵雨欣">
+<meta name="description" content="更多 · 高级网页设计I 四级项目《网页元素设计》· 抖音 App 界面复刻 · 24001011029 赵雨欣">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-more zyx-app">
+
+<div class="phone">
+
+  <div class="status-bar">
+    <span style="display:flex;align-items:center;gap:6px">16:16 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.5 14.5z"/></svg></span>
+    <span class="status-right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17v3M7 14v6M12 10v10M17 6v14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a7.5 7.5 0 0 1 9 0M11 16a3 3 0 0 1 2 0"/></svg><span class="battery">34</span>
+    </span>
+  </div>
+
+  <div class="app-body">
+    <div class="more-inner">
+      <!-- 网页元素：个人信息卡（头像 + 姓名 + 抖音号 + 班级） -->
+      <div class="more-user">
+        <span class="avatar avatar--lg"><img src="images/avatar06.png" alt="我的头像"></span>
+        <div class="more-user-info">
+          <b>赵雨欣</b>
+          <span>抖音号：24001011029</span>
+          <span>计算机24010班</span>
+        </div>
+      </div>
+
+      <!-- 网页元素：天气区 + 设置入口 -->
+      <div class="more-head">
+        <div class="more-weather">
+          <b>19°</b>
+          <span>晴 大连</span>
+        </div>
+        <a class="more-set" href="publish.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.6l1.9-1.4-1.9-3.3-2.2.9a7 7 0 0 0-2.7-1.5L13.4 3h-2.8l-.5 2.1a7 7 0 0 0-2.7 1.5l-2.2-.9L3.3 9l1.9 1.4a7 7 0 0 0 0 3.2L3.3 15l1.9 3.3 2.2-.9a7 7 0 0 0 2.7 1.5l.5 2.1h2.8l.5-2.1a7 7 0 0 0 2.7-1.5l2.2.9 1.9-3.3-1.9-1.4c.1-.5.2-1.1.2-1.6z"/></svg>设置</a>
+      </div>
+
+      <!-- 网页元素：快捷入口（深色圆角图标） -->
+      <div class="more-quick">
+        <a class="mq-item" href="discover.html"><span class="mq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></span>扫一扫</a>
+        <a class="mq-item" href="profile.html"><span class="mq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M15.5 13h2.5"/></svg></span>我的钱包</a>
+        <a class="mq-item" href="profile.html"><span class="mq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span>卡包</a>
+      </div>
+
+      <!-- 网页元素：通知消息卡片列表 -->
+      <section class="more-sec">
+        <div class="more-sec-head">
+          <h2>通知消息</h2>
+          <a class="more-all" href="message.html">全部通知 <span class="badge-num">99+</span></a>
+        </div>
+        <div class="notice-card">
+          <a class="notice-row" href="message.html">
+            <span class="notice-ic notice-ic--music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+            <span class="notice-txt ellipsis"><b>特色服务</b>：音符等待您提醒</span>
+            <span class="notice-time">09:36</span>
+          </a>
+          <a class="notice-row" href="message.html">
+            <span class="notice-ic notice-ic--pay">¥</span>
+            <span class="notice-txt ellipsis"><b>支付助手</b>：支付成功 ¥55.99</span>
+            <span class="notice-time">22:49</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 网页元素：小程序宫格 -->
+      <section class="more-sec">
+        <div class="more-sec-head">
+          <h2>常用小程序</h2>
+          <a class="more-all" href="discover.html">全部 &rsaquo;</a>
+        </div>
+        <div class="mini-grid">
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic"><img src="images/mini-01.png" alt="小美AI生活图标"></span>
+        <span class="ellipsis">小荷AI医生</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic"><img src="images/mini-02.png" alt="抖音严选会员图标"></span>
+        <span class="ellipsis">瑞幸咖啡点单</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic"><img src="images/mini-03.png" alt="猫耳电台图标"></span>
+        <span class="ellipsis">猛鬼宿舍</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic"><img src="images/mini-04.png" alt="亲亲唐品品图标"></span>
+        <span class="ellipsis">茶百道饮品</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic"><img src="images/mini-05.png" alt="躲猫猫大战图标"></span>
+        <span class="ellipsis">贪吃蛇大作战</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic"><img src="images/mini-06.png" alt="魅力达人图标"></span>
+        <span class="ellipsis">眼力达人</span>
+      </a>
+        </div>
+      </section>
+
+      <!-- AI 创作工具入口（LLM 应用设计实验） -->
+      <section class="more-sec">
+        <div class="more-sec-head">
+          <h2>AI 创作工具</h2>
+          <a class="more-all" href="ai-chat.html">全部 &rsaquo;</a>
+        </div>
+        <div class="mini-grid">
+          <a class="mini-item" href="ai-chat.html">
+            <span class="mini-ic" style="background:linear-gradient(135deg,#FE2C55,#FF7A00);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></span>
+            <span class="ellipsis">AI 创作助手</span>
+          </a>
+          <a class="mini-item" href="ai-analyze.html">
+            <span class="mini-ic" style="background:linear-gradient(135deg,#25D4EE,#7C4DFF);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+            <span class="ellipsis">评论分析</span>
+          </a>
+          <a class="mini-item" href="ai-service.html">
+            <span class="mini-ic" style="background:linear-gradient(135deg,#FFB020,#FE2C55);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-5a8.4 8.4 0 0 1-1-4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></span>
+            <span class="ellipsis">美食街客服</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 网页元素：常访问的人（头像行） -->
+      <section class="more-sec">
+        <div class="more-sec-head">
+          <h2>常访问的人</h2>
+          <a class="more-all" href="profile.html">全部 &rsaquo;</a>
+        </div>
+        <div class="visit-row">
+      <a class="visit-item" href="profile.html">
+        <span class="avatar avatar--md"><img src="images/avatar01.png" alt=""></span>
+        <span class="ellipsis">山城小吃</span>
+      </a>
+      <a class="visit-item" href="profile.html">
+        <span class="avatar avatar--md"><img src="images/avatar02.png" alt=""></span>
+        <span class="ellipsis">r</span>
+      </a>
+      <a class="visit-item" href="profile.html">
+        <span class="avatar avatar--md"><img src="images/avatar04.png" alt=""></span>
+        <span class="ellipsis">阿雨</span>
+      </a>
+      <a class="visit-item" href="profile.html">
+        <span class="avatar avatar--md"><img src="images/avatar05.png" alt=""></span>
+        <span class="ellipsis">欣欣</span>
+      </a>
+        </div>
+      </section>
+
+      <!-- 网页元素：常用功能宫格 -->
+      <section class="more-sec">
+        <div class="more-sec-head">
+          <h2>常用功能</h2>
+        </div>
+        <div class="mini-grid">
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic">🕐</span>
+        <span class="ellipsis">观看历史</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic">📺</span>
+        <span class="ellipsis">直播中心</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic">💬</span>
+        <span class="ellipsis">帮助反馈</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic">📝</span>
+        <span class="ellipsis">我的草稿</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic">✨</span>
+        <span class="ellipsis">创作者中心</span>
+      </a>
+      <a class="mini-item" href="discover.html">
+        <span class="mini-ic">📡</span>
+        <span class="ellipsis">直播广场</span>
+      </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+    <nav class="tabbar" aria-label="底部导航">
+      <a class="tabbar-item" href="index.html"><span>首页</span></a>
+      <a class="tabbar-item" href="discover.html"><span>发现</span></a>
+      <span class="tabbar-plus"><a href="publish.html" aria-label="发布"><svg viewBox="0 0 628 628" aria-hidden="true"><path fill="#f9f9f8" d="m214.004 124.86 2.679-.01q4.426-.01 8.854-.011l6.363-.015q8.636-.019 17.27-.024 5.404-.005 10.808-.012 16.932-.02 33.864-.027 19.497-.007 38.994-.05 15.1-.034 30.2-.034a6392 6392 0 0 0 18.008-.025q8.482-.023 16.966-.01 3.095.002 6.19-.013c29.862-.136 60.2 6.982 83.804 26.324 2.716 2.294 5.365 4.656 7.996 7.047l2.434 2.18c21.283 20.107 31.8 47.98 35.15 76.57.676 6.38.687 12.746.659 19.155l.006 4.224c.004 3.771-.003 7.541-.013 11.312-.01 3.977-.007 7.954-.007 11.932q-.002 10.008-.023 20.016-.023 11.516-.02 23.033-.001 12.345-.016 24.69l-.003 7.043q-.002 5.563-.017 11.126-.006 2.976-.003 5.953c-.042 11.782-.384 23.472-3.21 34.953l-.65 2.674C525.578 431.15 517.157 446.604 505 461l-2.016 2.46c-17.83 20.935-44.248 33.313-70.865 38.577-9.513 1.551-19.12 1.25-28.73 1.238l-6.528.015c-5.882.013-11.765.014-17.647.012q-7.384 0-14.768.008-17.43.016-34.858.006c-11.96-.006-23.921.006-35.882.027q-15.441.026-30.882.02c-6.138-.001-12.275.001-18.412.015q-8.66.018-17.32-.002-3.165-.004-6.33.009c-11.353.04-21.757-.315-32.762-3.385l-3.035-.82c-12.068-3.335-23.352-7.506-33.965-14.18l-1.73-1.072C125.833 469.12 108.765 446.21 100 420c-6.369-20.543-6.468-41.61-6.436-62.888.003-3.175-.003-6.35-.009-9.525a6656 6656 0 0 1-.001-22.528c.011-7.67-.003-15.339-.03-23.008q-.032-9.983-.022-19.964.007-5.916-.017-11.831C93.336 233.218 97.581 198.38 122 169c20.045-23.838 45.618-37.124 76-43 5.39-.91 10.558-1.146 16.004-1.14m-67.066 54.827C130.216 197.015 122.083 219.361 120 243c-.253 4.97-.294 9.926-.29 14.901l-.02 4.225c-.018 3.773-.023 7.546-.025 11.32q-.001 3.555-.01 7.112-.028 12.465-.026 24.928c.002 7.685-.02 15.369-.051 23.053q-.038 9.975-.036 19.951c0 3.949-.005 7.897-.026 11.846-.152 30.088 2.419 58.142 22.457 82.277L144 445l2.355 2.96C158.881 462.948 178.376 471.718 197 476c5.4.93 10.59 1.146 16.048 1.14l2.694.01q4.452.01 8.902.011l6.398.015q8.682.019 17.363.024 5.433.005 10.864.012 17.017.02 34.035.027 19.602.007 39.202.05 15.178.034 30.355.034 9.052 0 18.103.025 8.526.023 17.052.01 3.113-.002 6.226.013c14.59.066 28.92-.415 42.57-6.184l1.85-.781c9.348-4.033 17.566-8.837 25.338-15.406l2.465-2.023c16.309-13.922 26.443-33.787 30.118-54.785 2.279-13.91 1.837-28.054 1.787-42.106-.011-3.994-.007-7.988-.005-11.982q0-10.046-.029-20.091a6490 6490 0 0 1-.018-23.107q.006-11.202-.011-22.404-.007-4.729-.004-9.458.002-5.58-.022-11.16c-.006-1.988-.003-3.976.001-5.963-.068-11.797-.943-23.724-4.907-34.921l-.782-2.262C498.355 202.958 492.451 192.301 484 183l-2.457-2.738C472.313 170.49 461.31 163.402 449 158l-2.426-1.082c-15.17-6.146-31.525-6.363-47.637-6.322l-6.138-.02c-5.502-.019-11.004-.018-16.507-.012-4.619.003-9.238-.003-13.857-.009q-16.366-.02-32.733-.001c-11.199.011-22.397-.003-33.595-.03q-14.501-.032-29.003-.022c-5.75.003-11.501 0-17.252-.017q-8.121-.02-16.242.008-2.952.005-5.904-.01c-31.401-.156-57.48 7.296-80.768 29.204"/> <path fill="#fbfbfa" d="M318 237c4.734 1.697 7.154 3.889 10 8 1.22 2.441 1.15 4.072 1.19 6.801l.05 3.023.041 3.274.056 3.347c.079 4.742.147 9.485.215 14.227q.08 5.182.167 10.363l.04 3.28.052 3.013.038 2.667L330 297l1 1a65 65 0 0 0 4.301.11l2.773.002 3.024-.007 6.306.045c3.323.023 6.644.038 9.967.025 3.201-.009 6.4.02 9.602.055l2.98-.037c6.205.109 9.756 1.297 14.538 5.296 2.695 2.699 3.315 4.86 3.751 8.577.27 4.697-.177 8.397-2.894 12.319-2.3 2.755-5.046 4.353-8.348 5.615-3.575.563-7.097.581-10.71.574l-3.058.043c-3.202.042-6.404.057-9.607.07q-4.836.045-9.672.103a857 857 0 0 1-6.006.047l-2.722.021-2.406.01L331 331l-1 1a68 68 0 0 0-.126 4.409l-.012 2.843-.003 3.1q-.027 3.228-.058 6.457c-.03 3.403-.051 6.806-.051 10.21a887 887 0 0 1-.078 9.833l.021 3.062c-.081 4.747-.32 8.188-3.063 12.162-3.308 3.678-5.842 5.47-10.767 6.272-4.246.28-7.17-.145-10.738-2.536-2.923-2.224-4.572-4.474-6.125-7.812-.467-3.647-.465-7.28-.477-10.953-.015-1.056-.03-2.112-.047-3.2-.047-3.366-.075-6.731-.101-10.097q-.054-5.07-.123-10.14-.04-3.153-.063-6.307l-.031-2.863-.02-2.531L298 332l-1-1a62 62 0 0 0-4.21-.126l-2.712-.012-2.957-.003q-3.085-.027-6.17-.058c-3.25-.03-6.499-.051-9.75-.051a811 811 0 0 1-9.392-.078l-2.915.021c-6.535-.117-10.804-1.539-15.894-5.693-2.344-2.49-2.901-4.184-3.309-7.55-.204-4.572-.04-7.71 1.934-11.887 3.16-3.41 5.964-6.173 10.72-6.942 2.835-.162 5.647-.2 8.487-.195l3.128-.043c3.285-.042 6.568-.057 9.853-.07q4.952-.045 9.905-.103 3.078-.034 6.157-.047l2.792-.021 2.469-.01L297 298l1-1c.102-1.533.136-3.071.142-4.608l.021-2.975.013-3.241.072-6.744c.035-3.558.064-7.115.078-10.672.015-3.424.056-6.848.1-10.272l-.006-3.21c.136-8.253.136-8.253 2.448-11.848 5.096-5.81 9.605-7.538 17.132-6.43"/></svg></a></span>
+      <a class="tabbar-item" href="message.html"><span>消息<span class="tabbar-badge">99+</span></span></a>
+      <a class="tabbar-item is-active" href="profile.html"><span>我</span></a>
+    </nav>
+
+</div>
+
+<footer class="site-footer">
+  <p>24001011029 赵雨欣 · 计算机24010班</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中华美食街客服 - 抖音 AI 应用 | 24001011029 赵雨欣</title>
+<meta name="author" content="24001011029 赵雨欣">
+<meta name="description" content="中华美食街在线客服 · 提示词工程实践 · 24001011029 赵雨欣">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body class="page-ai zyx-app">
+
+<div class="phone">
+
+  <div class="status-bar">
+    <span style="display:flex;align-items:center;gap:6px">16:16 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.5 14.5z"/></svg></span>
+    <span class="status-right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17v3M7 14v6M12 10v10M17 6v14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a7.5 7.5 0 0 1 9 0M11 16a3 3 0 0 1 2 0"/></svg><span class="battery">34</span>
+    </span>
+  </div>
+
+  <div class="app-body">
+
+    <div class="app-nav">
+      <a class="nav-back" href="index.html" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span class="nav-title">中华美食街<span class="nav-sub">在线客服 · 提示词工程</span></span>
+      <a class="nav-more" href="ai-chat.html" aria-label="AI 创作助手">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+      </a>
+    </div>
+
+    <div class="ai-banner" id="mock-banner" hidden></div>
+
+    <!-- 平台切换 -->
+    <div class="ai-platform-bar">
+      <label for="platform">模型平台：</label>
+      <select id="platform" class="ai-platform-select"></select>
+    </div>
+
+    <!-- 客服欢迎区 -->
+    <div class="ai-msgs" id="msgs">
+      <div class="ai-welcome" id="welcome">
+        <span class="ai-welcome-logo" style="background:linear-gradient(135deg,#FFB020,#FE2C55)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-5a8.4 8.4 0 0 1-1-4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+        </span>
+        <h2>中华美食街欢迎您 🍜</h2>
+        <p>我是您的专属客服小助手，可以帮您解答：<br>营业时间、招牌菜、配送范围三类问题。</p>
+      </div>
+    </div>
+
+    <!-- 快捷提问 -->
+    <div class="ai-quick" id="quick">
+      <button type="button" data-prompt="你们几点开门几点关门？">营业时间</button>
+      <button type="button" data-prompt="你们有什么招牌菜？推荐一下">招牌菜</button>
+      <button type="button" data-prompt="我住在中山区，能配送吗？">配送范围</button>
+      <button type="button" data-prompt="能开发票吗？">发票问题（测试拒答）</button>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="ai-composer">
+      <textarea id="input" rows="1" placeholder="请问有什么可以帮您？" aria-label="输入消息"></textarea>
+      <button class="ai-send" id="btn-send" type="button">发送</button>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <a class="tabbar-item" href="index.html"><span>首页</span></a>
+    <a class="tabbar-item" href="discover.html"><span>发现</span></a>
+    <span class="tabbar-plus"><a href="publish.html" aria-label="发布"><img src="images/tab-plus.svg" alt="发布" style="width:36px;height:36px"></a></span>
+    <a class="tabbar-item" href="message.html"><span>消息</span></a>
+    <a class="tabbar-item" href="profile.html"><span>我</span></a>
+  </nav>
+
+</div>
+
+<footer class="site-footer">
+  <p>24001011029 赵雨欣 · 计算机24010班 · LLM 应用设计实验</p>
+</footer>
+
+<script src="js/markdown.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ai-service.js"></script>
+</body>
+</html>
